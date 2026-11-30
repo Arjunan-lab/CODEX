@@ -5,16 +5,31 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 // https://vite.dev/config/
+let origin = '';
+
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: 'portfolio-deployment-origin',
+      configResolved(config) {
+        const vercelHost = process.env.VERCEL_ENV === 'production'
+          ? process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
+          : process.env.VERCEL_URL;
+        const siteUrl = config.env.VITE_SITE_URL || (vercelHost && 'https://' + vercelHost);
+        origin = siteUrl ? new URL(siteUrl).origin : '';
+      },
+      transformIndexHtml(html) {
+        return html.replaceAll('__PORTFOLIO_ORIGIN__', origin);
+      },
+    },
     {
       name: 'portfolio-route-documents',
       apply: 'build',
       async closeBundle() {
         const root = resolve('dist');
         const template = await readFile(resolve(root, 'index.html'), 'utf8');
-        const pages = staticDocuments(template);
+        const pages = staticDocuments(template, origin);
         for (const page of pages) {
           const directory = resolve(root, '.' + page.path);
           await mkdir(directory, { recursive: true });
@@ -25,9 +40,12 @@ export default defineConfig({
               page.html,
             );
         }
+        if (!origin) return;
+        await writeFile(resolve(root, 'robots.txt'),
+          'User-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n');
         const urls = pages.map(
           (p) =>
-            '<url><loc>https://portfolio-ten-murex-czflaxvtcn.vercel.app' +
+            '<url><loc>' + origin +
             p.path +
             '</loc></url>',
         );

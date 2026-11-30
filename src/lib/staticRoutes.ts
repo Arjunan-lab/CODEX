@@ -1,5 +1,4 @@
 import { chapters, programs } from '../data/reel.ts';
-const origin = 'https://portfolio-ten-murex-czflaxvtcn.vercel.app';
 const name = 'Arjunan V';
 const description =
   'Arjunan V’s engineering portfolio in applied machine learning, full-stack systems and intelligent automation.';
@@ -17,7 +16,7 @@ const routes = [
   '/contact',
   ...chapters.map((c) => '/work/' + c.slug),
 ];
-export function staticDocuments(template: string) {
+export function staticDocuments(template: string, origin: string) {
   const work = chapters
     .map(
       (c) =>

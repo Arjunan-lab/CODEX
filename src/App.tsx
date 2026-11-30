@@ -50,9 +50,9 @@ function Shell() {
       }[loc.pathname] ??
       'AI/ML Engineer & Full-Stack Developer';
     document.title = 'Arjunan V | ' + title;
-    const url =
-      'https://portfolio-ten-murex-czflaxvtcn.vercel.app' + loc.pathname;
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const url = new URL(loc.pathname, canonical?.href || window.location.href).href;
+    canonical?.setAttribute('href', url);
     for (const attr of ['property', 'name']) {
       const prefix = attr === 'property' ? 'og' : 'twitter';
       for (const [k, v] of Object.entries({
