@@ -1,0 +1,46 @@
+@font-face {
+  font-family: Satoshi;
+  src: url('/assets/type/satoshi-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Satoshi;
+  src: url('/assets/type/satoshi-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Satoshi;
+  src: url('/assets/type/satoshi-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/assets/type/geist-mono.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  --paper: #f6f4ef;
+  --ink: #1b1740;
+  --secondary: #514d66;
+  --night: #17142f;
+  --elevated: #24203f;
+  --lavender: #b9a8f5;
+  --pale: #dad2fb;
+  --accent: #d4ed85;
+  --link: #493c82;
+  --grid: 8px;
+  --radius: 8px;
+  --panel-radius: 12px;
+  --mono: 'Geist Mono', monospace;
+  --sans: 'Satoshi', Arial, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --micro: 180ms;
+  --menu: 320ms;
+  --reveal: 600ms;
+  --opening: 900ms;
+  --gutter: clamp(24px, 6.5vw, 124px);
+  --edge: rgba(27, 23, 64, 0.2);
+}
